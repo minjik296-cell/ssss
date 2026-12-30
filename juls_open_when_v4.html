@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d2b">
+<title>For Juls · 2027</title>
+<style>
+:root{--forest:#173d2b;--deep:#10291e;--sage:#b9c9ae;--paper:#e9e5d5;--ink:#263b2c;--muted:#687a61;--orange:#d38b53}
+*{box-sizing:border-box}body{margin:0;background:var(--forest);color:var(--paper);font-family:Georgia,"Times New Roman",serif;background-image:radial-gradient(ellipse at 20% 0%,#ffffff12,transparent 45%),repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px)}
+button{font:inherit}.shell{width:min(100%,760px);margin:auto;padding:22px 17px 48px}
+.top{display:flex;justify-content:space-between;gap:10px;padding:4px 2px 18px;border-bottom:1px solid #e9e5d538;color:#c3cfb8;font:10px Arial;letter-spacing:.18em;text-transform:uppercase}
+.intro{padding:28px 3px 23px}.eyebrow,.shelf-label,.player-head,.now-label,.note-heading{font:10px Arial;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow{color:#b7c6ad}h1{font-size:clamp(34px,8vw,52px);font-weight:normal;line-height:.98;letter-spacing:-.04em;margin:12px 0}
+.intro p{max-width:430px;color:#c6d0bd;font-size:14px;line-height:1.65;margin:0}
+.shelf-label{display:flex;justify-content:space-between;padding:12px 2px 10px;border-top:1px solid #e9e5d538;color:#b7c6ad}
+.tape-list{display:grid;gap:11px}
+.tape{width:100%;display:grid;grid-template-columns:76px 1fr 25px;align-items:center;gap:13px;border:1px solid #10291e55;border-radius:4px;padding:11px 12px;color:var(--ink);text-align:left;cursor:pointer;background:linear-gradient(135deg,#d9dfc9,#b9c9ae);box-shadow:0 3px 0 #0003,inset 0 1px #ffffff99}
+.tape:nth-child(3n+2){background:linear-gradient(135deg,#d8d8c1,#b5c1a4)}.tape:active{transform:translateY(2px)}
+.tape-art{height:52px;border:1px solid #263b2c66;border-radius:3px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;background:repeating-linear-gradient(0deg,transparent 0 5px,#263b2c12 5px 6px)}
+.reel{width:17px;height:17px;border:2px solid #526b4d;border-radius:50%;position:relative}.reel:after{content:"";position:absolute;width:5px;height:5px;border:1px solid #526b4d;border-radius:50%;inset:4px}
+.tape-art:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid #263b2c44}
+.tape-copy{min-width:0}.tape-open{display:block;font:9px Arial;letter-spacing:.13em;text-transform:uppercase;color:#5b7057;margin-bottom:5px}.tape-title{display:block;font-size:16px;line-height:1.2;overflow-wrap:anywhere}.tape-index{text-align:right;font:10px Arial;color:#62745c}
+.player{margin-top:24px;background:var(--paper);color:var(--ink);border-radius:4px;padding:17px 16px 18px;box-shadow:0 10px 30px #0003;position:relative}.player:before{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px solid #263b2c20}
+.player-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0 12px;border-bottom:1px solid #263b2c33;color:var(--muted);font-size:9px}
+.status{display:flex;align-items:center;gap:6px}.status-dot{width:6px;height:6px;border-radius:50%;background:#9a9d7a}.playing .status-dot{background:#c17a43;box-shadow:0 0 0 3px #c17a4326}
+.now-label{color:var(--muted);font-size:9px;margin:16px 0 6px}#nowTitle{font-size:23px;font-weight:normal;margin:0 0 4px;line-height:1.15}#nowOpen{font:10px Arial;letter-spacing:.12em;text-transform:uppercase;color:#687a61}
+.window{margin:17px 0 13px;padding:13px 10px;background:#c9cbb7;border:1px solid #a7ad98;border-radius:3px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,8vw,52px)}
+.big-reel{width:43px;height:43px;border:3px solid #62735b;border-radius:50%;display:grid;place-items:center;background:repeating-conic-gradient(#aeb79f 0 12deg,#c8ccb8 12deg 24deg)}.big-reel:after{content:"";width:11px;height:11px;border-radius:50%;background:#62735b;border:2px solid #d9dccb}.strip{height:2px;width:30px;background:#7b896f}
+.controls{display:flex;justify-content:center;align-items:center;gap:10px}.control{width:39px;height:39px;border:1px solid #7f8c78;background:transparent;color:var(--ink);border-radius:50%;cursor:pointer}.control.main{width:48px;height:48px;background:#315d40;color:#f2f0e5;border-color:#315d40;font-size:17px}.control:disabled{opacity:.35;cursor:not-allowed}
+audio{width:100%;height:34px;accent-color:#315d40;margin-top:13px}.note-area{margin-top:17px;padding-top:14px;border-top:1px dashed #263b2c55}.note-heading{font-size:9px;color:var(--muted);margin-bottom:8px}#noteText{font-size:15px;line-height:1.7;white-space:pre-wrap;min-height:72px;margin:0;color:#394c38}
+.hint{font:11px/1.55 Arial;color:#77806f;margin-top:11px}.spotify{display:inline-block;margin-top:13px;color:#365b3c;font:10px Arial;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #80917a;padding-bottom:3px}
+footer{margin-top:24px;text-align:center;color:#9eae98;font:9px Arial;letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:620px){.shell{padding:30px 26px 54px}.intro{padding:38px 3px 28px}.tape-list{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.tape{grid-template-columns:96px 1fr 22px;border-radius:8px}
+.tape-art{height:60px;background:linear-gradient(#e9e5d5 0 38%,#d38b53 38% 46%,#315d40 46%);border:2px solid #263b2c;border-radius:6px}
+.tape-art .reel{background:#e9e5d5;margin-top:8px}.tape-art:after{left:22px;right:22px;top:auto;bottom:0;height:9px;border:1px solid #e9e5d588;border-bottom:0}
+.tape-title,#nowTitle,#noteText{font-family:"Segoe Print","Bradley Hand",Georgia,serif}
+.tape[aria-pressed="true"]{outline:3px solid var(--orange);transform:translateX(6px)}
+.inserting .big-reel{animation:spin .9s linear 2}@keyframes spin{to{transform:rotate(360deg)}}
+.deck{min-height:152px;margin-top:4px}.deck iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.control{width:auto;min-width:120px;height:46px;border-radius:24px;padding:0 18px}.controls{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.inserting .big-reel{animation:none}}
+.sides{display:flex;gap:6px}.sides button{flex:1;min-height:48px;border:1px solid #e9e5d555;border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:var(--paper);cursor:pointer}
+.sides button[aria-pressed="true"]{background:var(--sage);color:var(--ink)}
+.tape[hidden]{display:none}.tape:nth-child(4n){background:linear-gradient(135deg,#cfe0b4,#a6bd8c)}.tape:nth-child(odd){rotate:-.4deg}.tape:nth-child(even){rotate:.4deg}
+.note-area{border:0;padding:16px 16px 10px;background:#f7f5e8 repeating-linear-gradient(transparent 0 31px,#56734a33 31px 32px);border-left:3px solid var(--orange)}
+#noteText{line-height:32px}.note-area .spotify{display:inline-block;padding:12px 0 4px}
+</style>
+</head>
+<body><main class="shell">
+<div class="top"><span>Side A · A new year collection</span><span>For Juls / 2027</span></div>
+<header class="intro"><div class="eyebrow">A little something to press play on</div><h1>Open when<br>you need a song.</h1><p>Twenty songs, all dedicated to you. Pili ka ng tape depende sa araw mo, tapos basahin mo yung note.</p></header>
+<div class="sides" id="shelf"><button type="button" aria-pressed="true">Side A</button><button type="button" aria-pressed="false">Side B</button></div>
+<div class="shelf-label"><span>The cassette shelf</span><span id="tapeCount">00 tapes</span></div>
+<section class="tape-list" id="tapeList" aria-label="Cassette collection"></section>
+<section class="player" aria-label="Cassette player">
+<div class="player-head"><span>Portable tape player · No. 01</span><span class="status" id="status"><i class="status-dot"></i><span id="statusText">Ready</span></span></div>
+<div class="now-label">Now in the player</div><h2 id="nowTitle">Choose a cassette</h2><div id="nowOpen">Open when you're ready</div>
+<div class="window" aria-hidden="true"><div class="big-reel"></div><div class="strip"></div><div class="big-reel"></div></div>
+<div class="deck" id="deck"></div>
+<a class="spotify" id="openSpotify" href="https://open.spotify.com/playlist/2uvMSxnbwhtu2q1luB4n9C" target="_blank" rel="noopener">Hindi tumutugtog? Buksan sa Spotify</a>
+<div class="controls"><button class="control" id="prevBtn" disabled>Previous tape</button><button class="control" id="nextBtn" disabled>Next tape</button></div>
+<div class="note-area"><div class="note-heading">A note from me</div><p id="noteText">Pili ka muna ng tape.</p><a class="spotify" href="#shelf">Back to the shelf</a></div>
+<a class="spotify" href="https://open.spotify.com/playlist/2uvMSxnbwhtu2q1luB4n9C?si=e83610afdf794a0c" target="_blank" rel="noopener">Open the playlist on Spotify ↗</a>
+</section><footer>Recorded for the beginning of 2027 · Side A & B</footer></main>
+<script>
+/*
+EDIT YOUR CASSETTES HERE:
+openWhen = what comes after "open when"
+title / artist = song details
+spotify = the song's link (Spotify: Share > Copy link). If empty, your whole playlist shows.
+note = your own message
+*/
+// spotify: paste each song's link between the quotes
+const tapes = [
+ {"title": "Nothing", "artist": "Bruno Major", "openWhen": "you want to do nothing", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Soft Spot", "artist": "keshi", "openWhen": "you feel soft today", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Understand", "artist": "keshi", "openWhen": "you feel misunderstood", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "I Choose You", "artist": "keshi", "openWhen": "you wonder if you're chosen", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Rorschach Blots", "artist": "The Ridleys", "openWhen": "your thoughts are a mess", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Be With You", "artist": "The Ridleys", "openWhen": "you want company", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Aphrodite", "artist": "The Ridleys", "openWhen": "you forget you're lovely", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Dear", "artist": "Ben&Ben", "openWhen": "you need a letter", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Tanging Hiling", "artist": "Noah Alejandre", "openWhen": "you're making a wish", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "This Is How You Fall in Love", "artist": "Jeremy Zucker, Chelsea Cutler", "openWhen": "you're curious about love", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Only", "artist": "LeeHi", "openWhen": "you need to feel special", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Puso", "artist": "Rob Deniel", "openWhen": "your heart feels heavy", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Minamahal", "artist": "Earl Agustin, Dana Paulene", "openWhen": "you need to feel cared for", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "You and Me", "artist": "Lifehouse", "openWhen": "the world feels too loud", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Oh, Irog", "artist": "12th Street", "openWhen": "you want to smile", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "She's Got a Way", "artist": "Billy Joel", "openWhen": "you doubt yourself", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Tenerife Sea", "artist": "Ed Sheeran", "openWhen": "you want to feel seen", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Troubadour", "artist": "The Ridleys", "openWhen": "you miss a good story", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Love Is", "artist": "The Ridleys", "openWhen": "you're thinking what love is", "note": "[Write your note for this moment here.]", "spotify": ""},
+ {"title": "Kasama Kang Tumanda", "artist": "Daniel Padilla", "openWhen": "you think about the future", "note": "[Write your note for this moment here.]", "spotify": ""}
+];
+const PLAYLIST="2uvMSxnbwhtu2q1luB4n9C";
+const $=id=>document.getElementById(id);let current=-1;
+const clean=s=>s.replace(/^\[|\]$/g,"");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){ $("tapeCount").textContent=String(tapes.length).padStart(2,"0")+" tapes";$("tapeList").innerHTML="";
+ tapes.forEach((t,i)=>{const b=document.createElement("button");b.className="tape";b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<span class="tape-art" aria-hidden="true"><i class="reel"></i><i class="reel"></i></span><span class="tape-copy"><span class="tape-open">Open when ${esc(clean(t.openWhen))}</span><span class="tape-title">${esc(t.title)}</span></span><span class="tape-index">${String(i+1).padStart(2,"0")}</span>`;b.addEventListener("click",()=>load(i));$("tapeList").appendChild(b);});
+}
+const sides=document.querySelectorAll(".sides button");
+function side(n){sides.forEach((b,k)=>b.setAttribute("aria-pressed",k===n));document.querySelectorAll(".tape").forEach((el,k)=>el.hidden=Math.floor(k/10)!==n);}
+sides.forEach((b,n)=>b.addEventListener("click",()=>side(n)));
+function load(i){
+ if(i<0||i>=tapes.length)return;current=i;side(Math.floor(i/10));const t=tapes[i];
+ $("nowTitle").textContent=t.title+" · "+t.artist;$("nowOpen").textContent="Open when "+clean(t.openWhen);$("noteText").textContent=t.note;
+ const m=t.spotify.match(/track[\/:]([A-Za-z0-9]+)/);
+ const f=document.createElement("iframe");f.title="Spotify player";f.allow="autoplay; encrypted-media";
+ f.src="https://open.spotify.com/embed/"+(m?"track/"+m[1]:"playlist/"+PLAYLIST);$("deck").replaceChildren(f);
+ $("openSpotify").href=f.src.replace("/embed/","/");
+ $("statusText").textContent="Tape loaded";$("status").classList.add("playing");
+ $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===tapes.length-1;
+ document.querySelectorAll(".tape").forEach((el,n)=>el.setAttribute("aria-pressed",n===i));
+ const p=document.querySelector(".player");p.classList.remove("inserting");void p.offsetWidth;p.classList.add("inserting");p.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("prevBtn").addEventListener("click",()=>load(current-1));$("nextBtn").addEventListener("click",()=>load(current+1));render();side(0);
+</script></body></html>
